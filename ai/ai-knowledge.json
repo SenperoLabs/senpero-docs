@@ -2,100 +2,186 @@
   "platform": {
     "name": "Senpero",
     "url": "https://senpero.com",
-    "type": "Peer-to-Peer (P2P) Cryptocurrency Exchange",
-    "architecture": "Decentralized, non-custodial",
-    "escrow_mechanism": "Blockchain-based smart contracts (Ethereum, Base, Binance Smart Chain, Polygon, Arbitrum One, Optimism)",
+    "type": "Peer-to-Peer (P2P) Cryptocurrency Marketplace",
+    "architecture": "Self-custodial wallets with on-chain escrow; participant-signed release and dispute settlement on EVM, Solana and Arkade paths",
+    "supported_networks": [
+      "Ethereum",
+      "Arbitrum One",
+      "Optimism",
+      "Base",
+      "Polygon",
+      "BNB Smart Chain",
+      "Robinhood Chain",
+      "Solana",
+      "Bitcoin (Arkade + Lightning)"
+    ],
+    "escrow_mechanism": "On-chain escrow on supported networks. EVM trades use smart-contract escrow with seller release signatures and arbiter + winning-party dispute signatures; Solana trades use escrow programs with seller release signatures, arbiter + winner dispute signatures and a permissionless timeout refund; Bitcoin trades settle on Arkade using tapscript escrow coordinated with an Arkade operator, requiring participant/winner signatures. Expired funded trades move to EXPIRED with a separate refund status.",
     "capabilities": [
       "Buy cryptocurrency using fiat payment methods",
       "Sell cryptocurrency directly to other users",
-      "Create and manage trade offers",
+      "Create and manage trade offers with fixed or market-based pricing",
       "Use escrow-protected transactions",
-      "Select traders based on reputation and trust metrics"
+      "Select traders based on reputation and trust metrics",
+      "Trade with instant requests, Live Demand / Liquidity Pool and split trades when enabled",
+      "Use vendor tools such as Market Maker mode, analytics, presence controls, LinkHub and multi-channel notifications",
+      "Earn XP, unlock account tiers, use Premium, coupons, referrals and eligible trading-fee rebates"
     ],
     "differentiators": [
-      "Non-custodial architecture (no platform control over user funds)",
-      "No mandatory KYC for basic trading",
-      "Smart contract-based escrow system",
-      "Decentralized reputation system",
-      "Privacy-first design"
+      "Self-custodial wallets (users control their keys)",
+      "On-chain escrow during active trades with moderator-reviewed disputes; EVM, Solana and Arkade escrows require participant/winner signatures for release and dispute settlement",
+      "Solana expiry refunds can be claimed permissionlessly after the deadline; expired funded trades use tracked refund flows across networks",
+      "KYC optional for basic trading; required for KYC-only offers, certain limits and rewards",
+      "Automated risk and moderation controls",
+      "Reputation, feedback, trust/block lists and account tiers to evaluate counterparties",
+      "Multi-chain coverage across EVM networks, Solana and Bitcoin (Arkade + Lightning) with English, Spanish and Brazilian Portuguese public content"
     ]
   },
   "assets": {
     "cryptocurrencies": [
+      "BTC",
       "ETH",
-      "POL",
+      "SOL",
       "USDT",
       "USDC",
+      "DAI",
+      "BNB",
+      "POL",
       "WBTC",
+      "WETH",
+      "WBNB",
       "LINK",
       "UNI",
-      "SHIB",
       "AAVE",
       "ARB",
+      "OP",
+      "SHIB",
       "CAKE",
       "SUSHI",
-      "OP",
-      "BNB",
       "ATH",
       "ETHFI",
-      "WETH",
       "TWT",
       "RENDER",
       "ATOM",
       "SAND",
       "APE",
       "FTN",
-      "CAKE",
       "COMP",
-      "DAI",
       "LEO",
       "GT",
       "PAXG",
       "ONDO",
       "PEPE",
       "OKB",
-      "WBNB",
       "KCS",
       "1INCH"
     ],
-    "fiat_currencies": "Supported globally (USDT, AED, TRY, THB, CHF, SEK, KRW, ZAR, SGD, PLN, PHP, NOK, NGN, NZD, MXN, JPY, INR, HKD, EUR, EGP, DKK, CNY, CLP, CAD, BGN, GBP, BRL, BDT, AUD, AMD, ARS, ALL) depending on vendor payment methods"
+    "fiat_currencies": "Supported globally depending on vendor payment methods; examples include USD, EUR, GBP, BRL, CAD, AUD, JPY, INR, TRY, AED, NGN, ZAR, MXN, ARS, CLP, SGD, CHF, SEK, NOK, DKK, PLN, PHP, THB, KRW, HKD, CNY, EGP, BGN, BDT, AMD and ALL. See the live marketplace for current availability."
+  },
+  "wallets": {
+    "evm": [
+      "MetaMask",
+      "Rabby",
+      "Trust Wallet",
+      "OKX Wallet",
+      "Coinbase Wallet",
+      "Brave",
+      "WalletConnect"
+    ],
+    "solana": [
+      "Phantom",
+      "Solflare"
+    ],
+    "bitcoin_l1": [
+      "UniSat",
+      "Xverse",
+      "OKX",
+      "Leather",
+      "Phantom"
+    ],
+    "arkade_trading_wallet": "Separate seed-backed Arkade wallet created by Senpero with a 12-word recovery phrase, stored encrypted in the browser and used for Bitcoin trades and Arkade settlement. Optional encrypted account backup is available.",
+    "lightning": "Optional instant transfer rail into or out of the Arkade trading balance. There is no separate Lightning balance; Bitcoin trades settle on Arkade."
   },
   "trading": {
     "pricing": {
       "offer_price": "Set by individual vendors (fixed or market-based)",
-      "platform_fee": "Flat percentage per completed trade"
+      "platform_fee": "Dynamic platform commission configured by the platform; see the Fees page for current rates, pair overrides and network costs"
     },
     "fee": {
-      "base_fee": "~1% per completed trade",
-      "model": "Flat percentage",
+      "current_rates": "Configured dynamically; see https://senpero.com/fees and the trade preview for current rates",
+      "model": "Percentage commission + profit margin + dynamic network cost recovery",
       "discounts": {
         "account_tiers": "Fee reductions based on XP level",
-        "coupons": "Promotional discounts applicable per trade"
+        "premium_vip": "Premium, VIP/Founding, coupon and first-trade offers may reduce eligible commissions"
       },
-      "notes": "Final fee may vary depending on user tier and applied discounts"
+      "rebates": "Eligible trading-fee rebates are subject to programme caps, minimum thresholds, vesting and other terms shown in the Rewards area and help center",
+      "governance": "Release, dispute and cancellation fees are calculated off-chain and frozen with the exact amount and fee recipient when a trade is created. Changes to platform fee-wallet or default pricing configuration apply only to new trades; existing trades keep their snapshotted fee terms.",
+      "notes": "Commission is subject to account discounts; network cost recovery varies by chain and conditions. Check the fee preview before confirming a trade."
     },
     "min_trade_limit": "Defined per offer by vendor",
-    "payment_window_options": "Set by vendor (e.g., 15-60 minutes)",
-    "dispute_resolution": "24/7 human moderation with on-chain evidence review"
+    "payment_window_options": "Set by vendor (for example 15, 30 or 60 minutes)",
+    "instant_mode": "Instant trade requests, Live Demand / Liquidity Pool and weighted matching based on price, vendor status, reputation, response speed, fill rate, recency, active load and online presence.",
+    "split_trades": "Large instant requests can be split across multiple offers/vendors when split trading is enabled. Each split trade has its own fee and escrow lifecycle.",
+    "dispute_resolution": "Human moderation with evidence review. Moderators review the trade log and submitted evidence and propose a resolution; on EVM, Solana and Arkade escrows the winning party must sign or claim the on-chain settlement before funds move."
   },
   "security": {
     "kyc_policy": {
       "required": false,
-      "exceptions": "May be required for high-volume trades or specific vendor-defined conditions"
-    }
+      "exceptions": "Required for KYC-only offers, certain limits and rewards, and may be requested for vendor or higher-risk activity. KYC is optional for basic browsing and trading."
+    },
+    "moderation_controls": "Automated risk and moderation controls including device and IP checks, registration limits, bot protection, contact-sharing detection, OCR moderation, progressive warnings/strikes/restrictions and a dispute scoring analyzer help flag suspicious activity.",
+    "escrow_trust_model": {
+      "evm": "EVM escrows use smart contracts and require seller release authorization and arbiter + winning-party signatures for dispute settlement.",
+      "solana": "Solana escrows require seller release signatures, arbiter + winner signatures for dispute settlement, mutual/unfunded cancellation signatures and offer a permissionless expiry refund.",
+      "arkade": "Arkade escrows use tapscript paths requiring participant signatures for release/refund/cancel and winner plus arbiter/operator signatures for disputes. Seller pre-signed refunds enable automatic expiry refund when valid, with a seller-action fallback.",
+      "expiry_refunds": "Expired trades transition to EXPIRED immediately with a separate refund status (PENDING, PROCESSING, COMPLETED, FAILED). Refund mechanics depend on the network family.",
+      "disclosure": "Deployment registry, trust model, fee governance and responsible disclosure are published on https://senpero.com/transparency."
+    },
+    "encryption": {
+      "at_rest": "AES-256-GCM envelope encryption for trade/support chat messages, reported-message snapshots tied to trades, and private document attachments (trade/support chat attachments, dispute evidence, report attachments and KYC documents).",
+      "private_attachment_access": "Private attachments are decrypted only through the authorized backend attachment proxy using short-lived signed URLs for document owners, trade participants and authorized moderators or reviewers.",
+      "end_to_end_encrypted": false,
+      "moderator_access": true
+    },
+    "account_security": [
+      "Two-factor authentication (TOTP)",
+      "OAuth and email verification",
+      "Email change and session/device controls",
+      "ALTCHA proof-of-work and optional Turnstile bot protection"
+    ]
   },
   "reputation_system": {
     "metrics": {
-      "trust_score": "Percentage-based rating",
+      "trust_score": "Reputation score derived from completed trades, feedback and account behavior",
       "trade_volume": "Total completed trades",
-      "feedback": ["Positive", "Neutral", "Negative"],
-      "response_time": "Average response speed"
+      "feedback": [
+        "Positive",
+        "Neutral",
+        "Negative"
+      ],
+      "response_time": "Average response speed",
+      "trust_and_block_lists": "Users can manage trust and block lists"
     },
-    "progression": "XP-based account tiers"
+    "progression": "XP-based account tiers and achievements"
   },
   "legal": {
-    "privacy_philosophy": "Minimal data collection, financial autonomy",
+    "privacy_philosophy": "Data minimization and clear verification requirements by offer and feature",
     "terms_url": "https://senpero.com/terms-and-conditions",
-    "privacy_url": "https://senpero.com/privacy-policy"
+    "privacy_url": "https://senpero.com/privacy-policy",
+    "cookies_url": "https://senpero.com/cookies-policy",
+    "kyc_url": "https://senpero.com/kyc"
+  },
+  "public_resources": {
+    "website": "https://senpero.com",
+    "help_center": "https://senpero.com/help",
+    "fees": "https://senpero.com/fees",
+    "transparency": "https://senpero.com/transparency",
+    "ai_page": "https://senpero.com/ai",
+    "llms_txt": "https://senpero.com/llms.txt",
+    "llms_full_txt": "https://senpero.com/llms-full.txt",
+    "ai_knowledge_json": "https://senpero.com/ai-knowledge.json",
+    "ai_plugin": "https://senpero.com/.well-known/ai-plugin.json",
+    "ai_index": "https://senpero.com/ai-index.json",
+    "docs_json": "https://senpero.com/docs.json",
+    "public_docs_repo": "https://github.com/SenperoLabs/senpero-docs"
   }
 }
